@@ -1,0 +1,106 @@
+# Plan-to-Tasks Traceability Checkpoint
+metadata:
+  generated: "2026-12-17"
+  source_plan: "plan.md"
+  target_tasks: "plan.md (inline task breakdown)"
+
+summary:
+  total_plan_items: 9
+  covered_plan_items: 9
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 31
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Setup"
+    items:
+      - item_id: "1.1"
+        description: "Scaffold and establish delivery checks"
+        tasks:
+          - {task_id: "T001", description: "Scaffold Next.js TypeScript app"}
+          - {task_id: "T002", description: "Add CI quality checks"}
+          - {task_id: "T003", description: "Add environment validation"}
+  - phase_id: "Phase-2"
+    phase_name: "Foundational contracts and services"
+    items:
+      - item_id: "2.1"
+        description: "Domain model, identity, and authorization foundation"
+        tasks:
+          - {task_id: "T004", description: "Define core schema and migrations"}
+          - {task_id: "T005", description: "Implement Gmail OAuth and guards"}
+          - {task_id: "T006", description: "Implement super-admin bootstrap and audit"}
+          - {task_id: "T007", description: "Publish shared API and permission contracts"}
+      - item_id: "2.2"
+        description: "R2 primary media storage and lifecycle foundation"
+        tasks:
+          - {task_id: "T008", description: "Implement upload APIs and signed R2 multipart authorization"}
+          - {task_id: "T009", description: "Configure R2 private/public buckets and 90-day lifecycle expiry"}
+          - {task_id: "T010", description: "Test multipart upload, private playback, and lifecycle policy"}
+  - phase_id: "Phase-3"
+    phase_name: "User stories"
+    items:
+      - item_id: "3.1"
+        description: "US1 — Gmail sign-in and administrator approval"
+        tasks:
+          - {task_id: "T011", description: "Implement admin approval UI"}
+          - {task_id: "T012", description: "Test auth and approval rules"}
+      - item_id: "3.2"
+        description: "US2 — Event creation and shareable event links"
+        tasks:
+          - {task_id: "T013", description: "Implement event APIs and expiry"}
+          - {task_id: "T014", description: "Implement event admin UI"}
+          - {task_id: "T015", description: "Implement event page OG metadata"}
+          - {task_id: "T016", description: "Test event links, preview, and expiry"}
+      - item_id: "3.3"
+        description: "US3 — Anonymous and logged-in participant recording"
+        tasks:
+          - {task_id: "T017", description: "Implement participant submission APIs"}
+          - {task_id: "T018", description: "Implement participant form and capture UX"}
+          - {task_id: "T019", description: "Implement multipart progress and recovery UX"}
+          - {task_id: "T020", description: "Test submission, capture, limits, and interruption"}
+      - item_id: "3.4"
+        description: "US4 — Review, scoring, rankings, and video viewing"
+        tasks:
+          - {task_id: "T021", description: "Implement review and ranking APIs"}
+          - {task_id: "T022", description: "Implement mobile review UI"}
+          - {task_id: "T023", description: "Implement registered-user video view"}
+          - {task_id: "T024", description: "Test review, ranking, prizes, and mobile usability"}
+  - phase_id: "Phase-4"
+    phase_name: "PWA experience"
+    items:
+      - item_id: "4.1"
+        description: "Installable PWA and safe offline behavior"
+        tasks:
+          - {task_id: "T025", description: "Add manifest, icons, app shell, and update handling"}
+          - {task_id: "T026", description: "Add install guidance and online/offline status"}
+          - {task_id: "T027", description: "Test installability, offline shell, and cache safety"}
+  - phase_id: "Phase-5"
+    phase_name: "Cross-cutting validation and release"
+    items:
+      - item_id: "5.1"
+        description: "Security, scale, operational readiness, and acceptance"
+        tasks:
+          - {task_id: "T028", description: "Add acceptance fixtures and traceability matrix"}
+          - {task_id: "T029", description: "Add 80-participant load scenario"}
+          - {task_id: "T030", description: "Add deployment configuration and runbooks"}
+          - {task_id: "T031", description: "Execute release checklist and record evidence"}
+
+missing_plan_items: []
+orphan_tasks: []
+upstream_trace:
+  - {plan_item: "1.1", source_requirements: ["NFR-06", "NFR-08"], tasks: ["T001", "T002", "T003"], full_trace: "NFR-06,NFR-08 → 1.1 → T001,T002,T003"}
+  - {plan_item: "2.1", source_requirements: ["FR-13", "FR-14", "FR-15", "NFR-05 (superseded)", "NFR-06", "NFR-07"], tasks: ["T004", "T005", "T006", "T007"], full_trace: "FR-13,FR-14,FR-15,NFR-05 (superseded),NFR-06,NFR-07 → 2.1 → T004,T005,T006,T007"}
+  - {plan_item: "2.2", source_requirements: ["FR-09", "FR-10 (superseded)", "FR-12", "NFR-02", "NFR-05 (superseded)", "NFR-09", "NFR-10 (superseded)"], tasks: ["T008", "T009", "T010"], full_trace: "FR-09,FR-10 (superseded),FR-12,NFR-02,NFR-05 (superseded),NFR-09,NFR-10 (superseded) → 2.2 → T008,T009,T010"}
+  - {plan_item: "3.1", source_requirements: ["FR-13", "FR-14", "FR-15"], tasks: ["T011", "T012"], full_trace: "FR-13,FR-14,FR-15 → 3.1 → T011,T012"}
+  - {plan_item: "3.2", source_requirements: ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "NFR-04"], tasks: ["T013", "T014", "T015", "T016"], full_trace: "FR-01,FR-02,FR-03,FR-04,FR-05,NFR-04 → 3.2 → T013,T014,T015,T016"}
+  - {plan_item: "3.3", source_requirements: ["FR-06", "FR-07", "FR-08", "FR-09", "FR-10 (superseded)", "FR-11", "FR-12", "FR-17", "NFR-02", "NFR-07", "NFR-09"], tasks: ["T017", "T018", "T019", "T020"], full_trace: "FR-06,FR-07,FR-08,FR-09,FR-10 (superseded),FR-11,FR-12,FR-17,NFR-02,NFR-07,NFR-09 → 3.3 → T017,T018,T019,T020"}
+  - {plan_item: "3.4", source_requirements: ["FR-16", "FR-18", "FR-19", "FR-20", "FR-21", "NFR-01"], tasks: ["T021", "T022", "T023", "T024"], full_trace: "FR-16,FR-18,FR-19,FR-20,FR-21,NFR-01 → 3.4 → T021,T022,T023,T024"}
+  - {plan_item: "4.1", source_requirements: ["PWA-01", "NFR-01", "NFR-02"], tasks: ["T025", "T026", "T027"], full_trace: "PWA-01,NFR-01,NFR-02 → 4.1 → T025,T026,T027"}
+  - {plan_item: "5.1", source_requirements: ["FR-04", "FR-10 (superseded)", "NFR-03", "NFR-04", "NFR-05 (superseded)", "NFR-06", "NFR-07", "NFR-08", "NFR-10 (superseded)"], tasks: ["T028", "T029", "T030", "T031"], full_trace: "FR-04,FR-10 (superseded),NFR-03,NFR-04,NFR-05 (superseded),NFR-06,NFR-07,NFR-08,NFR-10 (superseded) → 5.1 → T028,T029,T030,T031"}
+
+validation:
+  passed: true
+  errors: []
+  warnings: []

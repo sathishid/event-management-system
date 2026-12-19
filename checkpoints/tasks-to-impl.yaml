@@ -1,0 +1,45 @@
+status: partial
+completed_task_ids:
+  - T001
+  - T002
+  - T003
+  - T004
+  - T005
+  - T006
+  - T007
+  - T008
+  - T011
+  - T013
+  - T014
+  - T015
+  - T017
+  - T018
+  - T019
+  - T021
+  - T022
+  - T023
+  - T025
+  - T026
+pending_task_ids:
+  - T009
+  - T010
+  - T012
+  - T016
+  - T020
+  - T024
+  - T027
+  - T028
+  - T029
+  - T030
+  - T031
+validation:
+  unit_tests: "21 passed across 6 files"
+  typecheck: passed
+  lint: passed
+  production_build: passed
+  live_postgresql_google_oauth_r2_mobile_browser: not_run
+  e2e_load_release_evidence: pending
+known_limitations:
+  - Video duration is checked using client-provided metadata and is not server-side media inspection.
+  - Per-device limits rely on a client-provided identifier; per-IP enforcement requires trusted proxy configuration.
+  - R2 90-day lifecycle configuration must be applied and verified by an operator.

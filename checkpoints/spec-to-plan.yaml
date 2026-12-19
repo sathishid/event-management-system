@@ -1,0 +1,288 @@
+# Spec-to-Plan Traceability Checkpoint
+metadata:
+  generated: "2026-12-17"
+  source_spec: "doc/devotional-song-recording-review-platform.md"
+  target_plan: "plan.md"
+
+summary:
+  total_requirements: 32
+  covered_requirements: 32
+  missing_requirements: 0
+  coverage_percentage: 100.0
+  superseded_requirements: 3
+
+requirements:
+  - req_id: "FR-01"
+    req_description: "Create event with title, description, start/end time"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US2 — Event creation and shareable event links"
+      items: [{item_id: "3.2", description: "Event CRUD and lifecycle"}]
+  - req_id: "FR-02"
+    req_description: "Upload an event poster image"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US2 — Event creation and shareable event links"
+      items: [{item_id: "3.2", description: "Poster upload"}]
+  - req_id: "FR-03"
+    req_description: "Generate a unique shareable link per event"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US2 — Event creation and shareable event links"
+      items: [{item_id: "3.2", description: "Unique event links"}]
+  - req_id: "FR-04"
+    req_description: "Stop event link submission at event end"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US2 — Event creation and shareable event links"
+      items:
+        - {item_id: "3.2", description: "Server-side expiry"}
+        - {item_id: "5.1", description: "Release acceptance"}
+  - req_id: "FR-05"
+    req_description: "WhatsApp event banner preview"
+    priority: "Should"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US2 — Event creation and shareable event links"
+      items: [{item_id: "3.2", description: "Dynamic Open Graph metadata"}]
+  - req_id: "FR-06"
+    req_description: "Participant can record without login"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US3 — Participant recording"
+      items: [{item_id: "3.3", description: "Anonymous submission flow"}]
+  - req_id: "FR-07"
+    req_description: "Require name and living place"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US3 — Participant recording"
+      items: [{item_id: "3.3", description: "Participant details validation"}]
+  - req_id: "FR-08"
+    req_description: "Support video recording (optional) and audio recording"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US3 — Participant recording"
+      items: [{item_id: "3.3", description: "Audio and optional video capture"}]
+  - req_id: "FR-09"
+    req_description: "Auto-upload recording via resumable/chunked upload"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "R2 primary media storage and lifecycle foundation"
+      items:
+        - {item_id: "2.2", description: "Multipart upload services"}
+        - {item_id: "3.3", description: "Participant upload flow"}
+  - req_id: "FR-10"
+    req_description: "Source asked for Google Drive transfer; user chose R2 as the sole media store (superseded)"
+    priority: "Must"
+    notes: "Explicit user decision: no Google Drive API or transfer worker; store directly in R2."
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "R2 primary media storage and lifecycle foundation"
+      items:
+        - {item_id: "2.2", description: "Direct-to-R2 media storage"}
+        - {item_id: "5.1", description: "R2 production verification"}
+  - req_id: "FR-11"
+    req_description: "Allow audio-only submission"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US3 — Participant recording"
+      items: [{item_id: "3.3", description: "Audio-only submission"}]
+  - req_id: "FR-12"
+    req_description: "Resume upload after network interruption"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "R2 primary media storage and lifecycle foundation"
+      items:
+        - {item_id: "2.2", description: "Multipart resume state"}
+        - {item_id: "3.3", description: "Interrupted upload recovery"}
+  - req_id: "FR-13"
+    req_description: "Gmail OAuth only for login/signup"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Domain and identity foundation"
+      items:
+        - {item_id: "2.1", description: "OAuth identity"}
+        - {item_id: "3.1", description: "Gmail sign-in"}
+  - req_id: "FR-14"
+    req_description: "Exactly one seeded super admin"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Domain and identity foundation"
+      items:
+        - {item_id: "2.1", description: "Super-admin bootstrap"}
+        - {item_id: "3.1", description: "Bootstrap acceptance"}
+  - req_id: "FR-15"
+    req_description: "Super admin can approve other users as admins"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Domain and identity foundation"
+      items:
+        - {item_id: "2.1", description: "Roles and approval state"}
+        - {item_id: "3.1", description: "Approval workflow"}
+  - req_id: "FR-16"
+    req_description: "Registered users can view all event videos"
+    priority: "Should"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US4 — Review and video viewing"
+      items: [{item_id: "3.4", description: "Registered-user video access"}]
+  - req_id: "FR-17"
+    req_description: "Signed-in participants still provide name and place"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US3 — Participant recording"
+      items: [{item_id: "3.3", description: "Shared participant validation"}]
+  - req_id: "FR-18"
+    req_description: "Admin views event submissions and details/media"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US4 — Review and video viewing"
+      items: [{item_id: "3.4", description: "Submission review"}]
+  - req_id: "FR-19"
+    req_description: "Admin scores and ranks submissions"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US4 — Review and video viewing"
+      items: [{item_id: "3.4", description: "Scoring and ranking"}]
+  - req_id: "FR-20"
+    req_description: "Admin marks winners and records prize information"
+    priority: "Should"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US4 — Review and video viewing"
+      items: [{item_id: "3.4", description: "Winner and prize recording"}]
+  - req_id: "FR-21"
+    req_description: "Admin UI fully usable on mobile"
+    priority: "Must"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US4 — Review and video viewing"
+      items:
+        - {item_id: "3.2", description: "Mobile event management"}
+        - {item_id: "3.4", description: "Mobile review workflow"}
+  - req_id: "NFR-01"
+    req_description: "Mobile-first responsive design"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "PWA experience"
+      items:
+        - {item_id: "3.3", description: "Mobile participant flow"}
+        - {item_id: "3.4", description: "Mobile admin flow"}
+        - {item_id: "4.1", description: "Installable PWA"}
+  - req_id: "NFR-02"
+    req_description: "Resumable upload resilient to unstable networks"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "R2 primary media storage and lifecycle foundation"
+      items:
+        - {item_id: "2.2", description: "Multipart upload"}
+        - {item_id: "3.3", description: "Interruption recovery"}
+        - {item_id: "4.1", description: "Online-state UX"}
+  - req_id: "NFR-03"
+    req_description: "Support at least 80 concurrent participants"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-5"
+      phase_name: "Cross-cutting validation and release"
+      items: [{item_id: "5.1", description: "80-participant load evidence"}]
+  - req_id: "NFR-04"
+    req_description: "Enforce event link access server-side by end time"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "US2 — Event creation and shareable event links"
+      items:
+        - {item_id: "3.2", description: "Server-side expiry"}
+        - {item_id: "5.1", description: "Release acceptance"}
+  - req_id: "NFR-05"
+    req_description: "Source required Drive storage; user chose R2 metadata and object keys (superseded)"
+    priority: "Required"
+    notes: "Replace Drive file IDs with R2 object keys; submission media remains private."
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "R2 primary media storage and lifecycle foundation"
+      items:
+        - {item_id: "2.1", description: "R2 object metadata model"}
+        - {item_id: "2.2", description: "Private R2 storage and access"}
+        - {item_id: "5.1", description: "Storage verification"}
+  - req_id: "NFR-06"
+    req_description: "HTTPS only and secure OAuth/R2 credentials"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Setup"
+      items:
+        - {item_id: "1.1", description: "Secure deployment baseline"}
+        - {item_id: "2.1", description: "Secure identity"}
+        - {item_id: "5.1", description: "Release security checks"}
+  - req_id: "NFR-07"
+    req_description: "Rate limiting per IP, device, and event"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Domain and identity foundation"
+      items:
+        - {item_id: "2.1", description: "Rate-limit foundation"}
+        - {item_id: "3.3", description: "Participant upload limits"}
+        - {item_id: "5.1", description: "Abuse-limit verification"}
+  - req_id: "NFR-08"
+    req_description: "Low operating cost suitable for a 50–80 person group"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Setup"
+      items:
+        - {item_id: "1.1", description: "Cost-conscious baseline"}
+        - {item_id: "5.1", description: "Operational cost review"}
+  - req_id: "NFR-09"
+    req_description: "Object-storage upload buffer, not application filesystem"
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "R2 primary media storage and lifecycle foundation"
+      items:
+        - {item_id: "2.2", description: "Direct-to-R2 upload"}
+        - {item_id: "5.1", description: "Deployment verification"}
+  - req_id: "NFR-10"
+    req_description: "Source required batched Drive transfer; user chose automatic 90-day R2 expiry (superseded)"
+    priority: "Required"
+    notes: "Replace transfer processing with an R2 lifecycle rule that deletes submitted audio/video after 90 days."
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "R2 primary media storage and lifecycle foundation"
+      items:
+        - {item_id: "2.2", description: "R2 lifecycle expiry"}
+        - {item_id: "5.1", description: "90-day deletion verification"}
+  - req_id: "PWA-01"
+    req_description: "Installable PWA with app shell and safe offline state"
+    priority: "User-requested"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "PWA experience"
+      items: [{item_id: "4.1", description: "PWA installability and cache policy"}]
+
+missing_requirements: []
+orphan_plan_items: []
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "FR-10, NFR-05, and NFR-10 are explicitly superseded by the user's R2-only storage and 90-day deletion decisions; traceability coverage does not mean Google Drive functionality will be implemented."

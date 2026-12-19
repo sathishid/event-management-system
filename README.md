@@ -32,6 +32,8 @@ New to Docker, Google OAuth, or Cloudflare R2? Follow the [beginner's setup guid
 
 Database setup/migration commands and required environment variables are documented in [docs/runbook.md](docs/runbook.md).
 
+For Railway deployment, follow the [Railway deployment guide](docs/railway-deployment.md).
+
 ## Product decisions
 
 - One group in v1; database records include `group_id`.
